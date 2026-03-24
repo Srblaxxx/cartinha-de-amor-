@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uma Cartinha Pra Você ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    .carta {
+      display: none;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 { color: #ff4d6d; }
+    p { font-size: 18px; }
+
+    .balao {
+      position: absolute;
+      bottom: -150px;
+      width: 40px;
+      height: 60px;
+      border-radius: 50%;
+      animation: subir 10s infinite ease-in;
+    }
+
+    @keyframes subir {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-120vh); }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="musica" loop>
+  <source src="that-should-be-me.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <button onclick="abrirCarta()">Abrir minha cartinha 💌</button>
+
+  <div class="carta" id="carta">
+    <h1>Feliz Aniversário, meu amor ❤️</h1>
+    <p>Hoje é um dia especial… porque nasceu a pessoa que mudou completamente a minha vida.</p>
+    <p>Mesmo com a distância, o que eu sinto por você é real.</p>
+    <p>Eu quero um relacionamento sério com você, quero construir algo de verdade.</p>
+    <p>Porque eu amo você. De verdade.</p>
+    <p>E no final… a gente vai ficar junto ❤️</p>
+  </div>
+</div>
+
+<script>
+function criarBaloes() {
+  for (let i = 0; i < 20; i++) {
+    let balao = document.createElement('div');
+    balao.classList.add('balao');
+    balao.style.left = Math.random() * 100 + 'vw';
+    balao.style.background = `hsl(${Math.random()*360}, 70%, 60%)`;
+    balao.style.animationDuration = (5 + Math.random() * 5) + 's';
+    document.body.appendChild(balao);
+  }
+}
+
+function abrirCarta() {
+  document.getElementById('carta').style.display = 'block';
+  document.querySelector('button').style.display = 'none';
+  document.getElementById('musica').play();
+  criarBaloes();
+}
+</script>
+
+</body>
+</html>
